@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Partilha | Sistema Vivo de Influência</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            vinho: "#7A1E3A",
+            ouro: "#C89B3C",
+            jade: "#117A65",
+            ametista: "#5B4B8A"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .chart-container {
+      position: relative;
+      width: 100%;
+      min-height: 260px;
+      max-height: 360px;
+      height: 32vh;
+    }
+    .section-panel {
+      display: none;
+    }
+    .section-panel.active {
+      display: block;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 antialiased">
+  <header class="sticky top-0 z-40 backdrop-blur bg-white/85 border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap gap-3 items-center justify-between">
+      <div class="flex items-center gap-2">
+        <img
+          src=".cursor/projects/empty-window/assets/c__Users_kirya_AppData_Roaming_Cursor_User_workspaceStorage_empty-window_images_logo_escrito-91ae7934-01ab-4fd2-90f4-497234d86c21.png"
+          alt="A Partilha"
+          class="h-8 md:h-10 w-auto object-contain"
+        />
+      </div>
+      <nav id="tabNav" class="flex flex-wrap gap-2 text-sm">
+        <button data-target="home" class="tab-btn px-3 py-1.5 rounded-full bg-vinho text-white font-semibold">Home</button>
+        <button data-target="sobre" class="tab-btn px-3 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200">Sobre</button>
+        <button data-target="metodo" class="tab-btn px-3 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200">Método</button>
+        <button data-target="frentes" class="tab-btn px-3 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200">Frentes</button>
+        <button data-target="cases" class="tab-btn px-3 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200">Cases</button>
+        <button data-target="conteudo" class="tab-btn px-3 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200">Conteúdo</button>
+        <button data-target="contato" class="tab-btn px-3 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200">Contato</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto p-4 md:p-8 space-y-10">
+    <section id="home" class="section-panel active space-y-8">
+      <div class="rounded-3xl bg-white shadow-sm border border-gray-200 overflow-hidden">
+        <div class="grid lg:grid-cols-2">
+          <div class="p-8 md:p-12 space-y-6">
+            <p class="text-xs uppercase tracking-[0.2em] text-vinho font-bold">Sistema Vivo de Influência</p>
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-[0.95]">
+              Quando tudo parece igual,<br />a percepção muda o jogo.
+            </h1>
+            <p class="text-lg text-gray-700">
+              A Partilha não executa tarefas. Reposiciona decisões por meio de vinho, gastronomia e inteligência comportamental.
+            </p>
+            <button id="ctaExperience" class="px-6 py-3 rounded-full bg-vinho text-white font-bold hover:opacity-90 transition">
+              Entrar no universo
+            </button>
+          </div>
+          <div class="p-8 md:p-12 bg-gradient-to-br from-vinho via-ametista to-jade text-white flex flex-col justify-between">
+            <p class="text-sm uppercase tracking-wider opacity-90">Mapa de influência</p>
+            <div class="space-y-4">
+              <div class="rounded-2xl bg-white/10 p-4">
+                <p class="text-xs uppercase opacity-80">Neurociência</p>
+                <p class="text-lg font-bold">Decisão</p>
+              </div>
+              <div class="rounded-2xl bg-white/10 p-4">
+                <p class="text-xs uppercase opacity-80">Sensorialidade</p>
+                <p class="text-lg font-bold">Memória</p>
+              </div>
+              <div class="rounded-2xl bg-white/10 p-4">
+                <p class="text-xs uppercase opacity-80">Mercado</p>
+                <p class="text-lg font-bold">Recorrência</p>
+              </div>
+            </div>
+            <p class="text-sm opacity-90 mt-6">🍷 Vinho é linguagem. Gastronomia é território. Conhecimento é ativo.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-4">
+        <article class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5">
+          <span class="inline-flex px-2 py-1 rounded-full bg-vinho/10 text-vinho text-xs font-bold">Manifesto</span>
+          <p class="mt-3 text-sm text-gray-700">As pessoas não consomem o que entendem. Consomem o que sentem.</p>
+        </article>
+        <article class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5">
+          <span class="inline-flex px-2 py-1 rounded-full bg-ouro/10 text-amber-700 text-xs font-bold">O que fazemos</span>
+          <p class="mt-3 text-sm text-gray-700">Desenhamos percepções com impacto em decisão, memória e valor percebido.</p>
+        </article>
+        <article class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5">
+          <span class="inline-flex px-2 py-1 rounded-full bg-jade/10 text-jade text-xs font-bold">Diferencial</span>
+          <p class="mt-3 text-sm text-gray-700">Neurociência + vinho + estratégia em uma arquitetura única de influência.</p>
+        </article>
+        <article class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5">
+          <span class="inline-flex px-2 py-1 rounded-full bg-ametista/10 text-ametista text-xs font-bold">Prova</span>
+          <p class="mt-3 text-sm text-gray-700">Resultados sustentáveis sem dependência de esforço repetitivo.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="sobre" class="section-panel space-y-6">
+      <div class="bg-white rounded-3xl border border-gray-200 shadow-sm p-8">
+        <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Sobre: tese, não biografia</h2>
+        <p class="mt-3 text-gray-700 max-w-3xl">
+          A Partilha nasce na interseção entre comportamento, sensorialidade e mercado para construir valor invisível: o tipo que não se explica em 30 segundos, mas reposiciona percepção por anos.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-4 gap-4">
+        <article class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+          <h3 class="font-black text-xl tracking-tight">Origem</h3>
+          <p class="mt-2 text-sm text-gray-700">Existe para corrigir um erro comum: tratar experiência como evento, quando ela é engenharia de decisão.</p>
+        </article>
+        <article class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+          <h3 class="font-black text-xl tracking-tight">Filosofia</h3>
+          <p class="mt-2 text-sm text-gray-700">Mercado não é sobre oferta. É sobre significado percebido no contexto certo.</p>
+        </article>
+        <article class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+          <h3 class="font-black text-xl tracking-tight">Método</h3>
+          <p class="mt-2 text-sm text-gray-700">Leitura, curadoria e orquestração em camadas que convertem sem fricção.</p>
+        </article>
+        <article class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+          <h3 class="font-black text-xl tracking-tight">Visão</h3>
+          <p class="mt-2 text-sm text-gray-700">Tornar o “museu vivo” um padrão de inteligência relacional para marcas e territórios.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="metodo" class="section-panel space-y-6">
+      <div class="bg-white rounded-3xl border border-gray-200 shadow-sm p-8">
+        <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Como operamos</h2>
+        <p class="mt-3 text-gray-700">Quatro camadas simultâneas, um único objetivo: aumentar valor percebido com consistência.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-4">
+        <article class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold">1) Leitura de contexto</h3><span class="text-xs px-2 py-1 rounded-full bg-vinho/10 text-vinho">Base cognitiva</span>
+          </div>
+          <p class="text-sm text-gray-700">Mapeamos comportamento, ambiente e intenção latente.</p>
+          <div class="w-full bg-gray-100 rounded-full h-2"><div class="bg-vinho h-2 rounded-full" style="width:92%"></div></div>
+        </article>
+        <article class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold">2) Curadoria sensorial</h3><span class="text-xs px-2 py-1 rounded-full bg-ouro/20 text-amber-700">Arquitetura simbólica</span>
+          </div>
+          <p class="text-sm text-gray-700">Selecionamos vinho, narrativa e ambiente para gerar conexão.</p>
+          <div class="w-full bg-gray-100 rounded-full h-2"><div class="bg-amber-500 h-2 rounded-full" style="width:84%"></div></div>
+        </article>
+        <article class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold">3) Construção de experiência</h3><span class="text-xs px-2 py-1 rounded-full bg-jade/10 text-jade">Engenharia de memória</span>
+          </div>
+          <p class="text-sm text-gray-700">Organizamos encontros com direção emocional e intelectual.</p>
+          <div class="w-full bg-gray-100 rounded-full h-2"><div class="bg-jade h-2 rounded-full" style="width:88%"></div></div>
+        </article>
+        <article class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold">4) Conversão estratégica</h3><span class="text-xs px-2 py-1 rounded-full bg-ametista/10 text-ametista">Impacto de mercado</span>
+          </div>
+          <p class="text-sm text-gray-700">Traduzimos percepção em posicionamento e recorrência real.</p>
+          <div class="w-full bg-gray-100 rounded-full h-2"><div class="bg-ametista h-2 rounded-full" style="width:90%"></div></div>
+        </article>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-gray-200 shadow-sm p-6">
+        <h3 class="text-2xl font-extrabold tracking-tight">Perfil de influência</h3>
+        <p class="text-sm text-gray-600 mb-4">Radar comparativo entre dimensões centrais do método.</p>
+        <div class="chart-container">
+          <canvas id="radarChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="frentes" class="section-panel space-y-6">
+      <div class="bg-white rounded-3xl border border-gray-200 shadow-sm p-8">
+        <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Territórios de atuação</h2>
+        <p class="mt-3 text-gray-700">Não são serviços. São ambientes de influência com resultado mensurável em percepção.</p>
+      </div>
+
+      <div class="flex flex-wrap gap-2" id="frontFilters">
+        <button class="filter-btn px-4 py-2 rounded-full bg-vinho text-white font-semibold" data-filter="all">Todos</button>
+        <button class="filter-btn px-4 py-2 rounded-full bg-gray-100" data-filter="relacional">Relacional</button>
+        <button class="filter-btn px-4 py-2 rounded-full bg-gray-100" data-filter="estrategico">Estratégico</button>
+        <button class="filter-btn px-4 py-2 rounded-full bg-gray-100" data-filter="educacional">Educacional</button>
+      </div>
+
+      <div id="frontGrid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
+        <article class="front-card bg-white rounded-2xl border border-gray-200 shadow-sm p-5" data-kind="relacional">
+          <h3 class="font-black text-xl tracking-tight">Vinho e Gastronomia</h3>
+          <p class="mt-2 text-sm text-gray-700">Ambiente de influência onde paladar vira conversa de negócio.</p>
+          <p class="mt-3 text-xs font-semibold text-jade">Resultado: relações mais qualificadas.</p>
+        </article>
+        <article class="front-card bg-white rounded-2xl border border-gray-200 shadow-sm p-5" data-kind="estrategico">
+          <h3 class="font-black text-xl tracking-tight">Museu Vivo de Marca</h3>
+          <p class="mt-2 text-sm text-gray-700">Cada interação preserva, amplia e ressignifica conhecimento.</p>
+          <p class="mt-3 text-xs font-semibold text-ametista">Resultado: posicionamentos mais sólidos.</p>
+        </article>
+        <article class="front-card bg-white rounded-2xl border border-gray-200 shadow-sm p-5" data-kind="educacional">
+          <h3 class="font-black text-xl tracking-tight">Inteligência Sensorial</h3>
+          <p class="mt-2 text-sm text-gray-700">Insights aplicáveis sobre comportamento e decisão em contexto real.</p>
+          <p class="mt-3 text-xs font-semibold text-vinho">Resultado: equipes e líderes com leitura superior.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="cases" class="section-panel space-y-6">
+      <div class="bg-white rounded-3xl border border-gray-200 shadow-sm p-8">
+        <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Experiências e casos</h2>
+        <p class="mt-3 text-gray-700">Prova sem autopromoção: contexto, intervenção precisa e impacto percebido.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <article class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5">
+          <p class="text-xs font-bold text-vinho uppercase">Projeto Aurora Private Table</p>
+          <p class="mt-2 text-sm text-gray-700">Cliente com baixa retenção em relacionamento premium.</p>
+          <button class="mt-4 detail-btn px-4 py-2 rounded-full bg-gray-100 hover:bg-gray-200 text-sm font-semibold" data-case="aurora">Ver detalhes</button>
+        </article>
+        <article class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5">
+          <p class="text-xs font-bold text-ametista uppercase">Projeto Atlas Connection</p>
+          <p class="mt-2 text-sm text-gray-700">Marca em expansão com narrativa fragmentada entre canais.</p>
+          <button class="mt-4 detail-btn px-4 py-2 rounded-full bg-gray-100 hover:bg-gray-200 text-sm font-semibold" data-case="atlas">Ver detalhes</button>
+        </article>
+        <article class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5">
+          <p class="text-xs font-bold text-jade uppercase">Projeto Horizonte Boardroom</p>
+          <p class="mt-2 text-sm text-gray-700">Executivos com reuniões densas e pouca geração de memória.</p>
+          <button class="mt-4 detail-btn px-4 py-2 rounded-full bg-gray-100 hover:bg-gray-200 text-sm font-semibold" data-case="horizonte">Ver detalhes</button>
+        </article>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-gray-200 shadow-sm p-6">
+        <h3 class="text-2xl font-extrabold tracking-tight">Impacto comparado por frente</h3>
+        <p class="text-sm text-gray-600 mb-4">Indicadores de percepção e efeito estratégico.</p>
+        <div class="chart-container">
+          <canvas id="barChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="conteudo" class="section-panel space-y-6">
+      <div class="bg-white rounded-3xl border border-gray-200 shadow-sm p-8">
+        <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Insights que educam o mercado</h2>
+        <p class="mt-3 text-gray-700">Conteúdo como ativo estratégico: referência, não volume.</p>
+      </div>
+      <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-4">
+        <article class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+          <p class="text-xs uppercase font-bold text-vinho">Comportamento</p>
+          <p class="mt-2 text-sm">Como contexto altera escolha, valor e fidelidade.</p>
+        </article>
+        <article class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+          <p class="text-xs uppercase font-bold text-amber-700">Vinho + Estratégia</p>
+          <p class="mt-2 text-sm">A mesa como dispositivo de decisão corporativa.</p>
+        </article>
+        <article class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+          <p class="text-xs uppercase font-bold text-jade">Bastidores</p>
+          <p class="mt-2 text-sm">Arquitetura invisível de experiências que convertem.</p>
+        </article>
+        <article class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+          <p class="text-xs uppercase font-bold text-ametista">Mercado</p>
+          <p class="mt-2 text-sm">Sinais de posicionamento em ambientes premium.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contato" class="section-panel space-y-6">
+      <div class="bg-white rounded-3xl border border-gray-200 shadow-sm p-8">
+        <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Contato com filtro de lead</h2>
+        <p class="mt-3 text-gray-700">Se fizer sentido estratégico, a Partilha entra no jogo.</p>
+      </div>
+
+      <form id="leadForm" class="bg-white rounded-3xl border border-gray-200 shadow-sm p-6 grid md:grid-cols-2 gap-4">
+        <label class="text-sm font-semibold">Nome
+          <input class="mt-1 w-full rounded-xl border-gray-300 focus:border-vinho focus:ring-vinho" required />
+        </label>
+        <label class="text-sm font-semibold">Empresa
+          <input class="mt-1 w-full rounded-xl border-gray-300 focus:border-vinho focus:ring-vinho" required />
+        </label>
+        <label class="text-sm font-semibold md:col-span-2">Momento atual
+          <input class="mt-1 w-full rounded-xl border-gray-300 focus:border-vinho focus:ring-vinho" required />
+        </label>
+        <label class="text-sm font-semibold md:col-span-2">Objetivo estratégico
+          <input class="mt-1 w-full rounded-xl border-gray-300 focus:border-vinho focus:ring-vinho" required />
+        </label>
+        <label class="text-sm font-semibold md:col-span-2">Investimento previsto
+          <select class="mt-1 w-full rounded-xl border-gray-300 focus:border-vinho focus:ring-vinho" required>
+            <option value="">Selecione</option>
+            <option>R$ 15k - R$ 30k</option>
+            <option>R$ 30k - R$ 60k</option>
+            <option>R$ 60k+</option>
+          </select>
+        </label>
+        <button class="md:col-span-2 px-6 py-3 rounded-full bg-vinho text-white font-bold hover:opacity-90 transition" type="submit">
+          Enviar avaliação de fit
+        </button>
+        <p id="formMsg" class="md:col-span-2 text-sm text-jade hidden">Se fizer sentido, entramos em contato.</p>
+      </form>
+    </section>
+  </main>
+
+  <div id="caseModal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/50"></div>
+    <div class="relative max-w-xl mx-auto mt-20 bg-white rounded-2xl border border-gray-200 shadow-xl p-6">
+      <div class="flex items-center justify-between">
+        <h3 id="modalTitle" class="text-2xl font-extrabold tracking-tight"></h3>
+        <button id="closeModal" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200">✕</button>
+      </div>
+      <p id="modalBody" class="mt-4 text-sm text-gray-700"></p>
+      <div class="mt-4 text-xs text-gray-500">Percepção + impacto = valor invisível acumulado.</div>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".section-panel");
+    const showPanel = (id) => {
+      panels.forEach((panel) => panel.classList.toggle("active", panel.id === id));
+      tabs.forEach((btn) => {
+        const isActive = btn.dataset.target === id;
+        btn.classList.toggle("bg-vinho", isActive);
+        btn.classList.toggle("text-white", isActive);
+        btn.classList.toggle("bg-gray-100", !isActive);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    tabs.forEach((btn) => btn.addEventListener("click", () => showPanel(btn.dataset.target)));
+
+    document.getElementById("ctaExperience").addEventListener("click", () => showPanel("contato"));
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const frontCards = document.querySelectorAll(".front-card");
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter;
+        filterButtons.forEach((b) => {
+          b.classList.remove("bg-vinho", "text-white");
+          b.classList.add("bg-gray-100");
+        });
+        btn.classList.add("bg-vinho", "text-white");
+        btn.classList.remove("bg-gray-100");
+        frontCards.forEach((card) => {
+          card.style.display = filter === "all" || card.dataset.kind === filter ? "block" : "none";
+        });
+      });
+    });
+
+    const caseData = {
+      aurora: {
+        title: "Aurora Private Table",
+        body: "Curadoria sensorial orientada por comportamento em encontros de alto valor. Resultado: aumento de retenção relacional e maior velocidade de decisão comercial."
+      },
+      atlas: {
+        title: "Atlas Connection",
+        body: "Unificação de narrativa entre hospitalidade, vinho e posicionamento da marca. Resultado: coerência perceptiva e ganho de autoridade em públicos estratégicos."
+      },
+      horizonte: {
+        title: "Horizonte Boardroom",
+        body: "Desenho de rituais de reunião com elementos sensoriais para reforço de memória. Resultado: reuniões mais produtivas e maior recorrência de relacionamento."
+      }
+    };
+
+    const caseModal = document.getElementById("caseModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    document.querySelectorAll(".detail-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const payload = caseData[btn.dataset.case];
+        modalTitle.textContent = payload.title;
+        modalBody.textContent = payload.body;
+        caseModal.classList.remove("hidden");
+      });
+    });
+    document.getElementById("closeModal").addEventListener("click", () => caseModal.classList.add("hidden"));
+    caseModal.addEventListener("click", (event) => {
+      if (event.target === caseModal || event.target.classList.contains("bg-black/50")) caseModal.classList.add("hidden");
+    });
+
+    document.getElementById("leadForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("formMsg").classList.remove("hidden");
+    });
+
+    new Chart(document.getElementById("radarChart"), {
+      type: "radar",
+      data: {
+        labels: ["Leitura de Contexto", "Curadoria Sensorial", "Construção de Memória", "Conversão", "Recorrência", "Reposicionamento"],
+        datasets: [{
+          label: "Intensidade do Método",
+          data: [92, 84, 88, 90, 86, 94],
+          fill: true,
+          backgroundColor: "rgba(122,30,58,0.15)",
+          borderColor: "#7A1E3A",
+          pointBackgroundColor: "#7A1E3A"
+        }]
+      },
+      options: {
+        maintainAspectRatio: false,
+        scales: {
+          r: {
+            beginAtZero: true,
+            min: 0,
+            max: 100,
+            ticks: { stepSize: 20, backdropColor: "transparent", color: "#6b7280" },
+            grid: { color: "rgba(107,114,128,0.2)" },
+            pointLabels: { color: "#374151", font: { size: 11 } }
+          }
+        },
+        plugins: { legend: { display: false } }
+      }
+    });
+
+    new Chart(document.getElementById("barChart"), {
+      type: "bar",
+      data: {
+        labels: ["Relação Qualificada", "Posicionamento", "Memória", "Conversão", "Recorrência"],
+        datasets: [{
+          label: "Impacto Médio (%)",
+          data: [87, 92, 89, 85, 88],
+          backgroundColor: ["#117A65", "#5B4B8A", "#7A1E3A", "#C89B3C", "#0E7490"],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 100,
+            grid: { color: "rgba(107,114,128,0.2)" },
+            ticks: { color: "#6b7280" }
+          },
+          x: { ticks: { color: "#374151" } }
+        },
+        plugins: { legend: { display: false } }
+      }
+    });
+  </script>
+</body>
+</html>
